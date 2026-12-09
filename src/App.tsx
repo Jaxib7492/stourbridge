@@ -1,3 +1,4 @@
+
 import React from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import { HelmetProvider } from 'react-helmet-async';
@@ -14,6 +15,9 @@ import HearingTest from './pages/HearingTest';
 import { AftercarePage } from './pages/AftercarePage';
 import { FinancingPage } from './pages/FinancingPage';
 import { HomeVisitsPage } from './pages/HomeVisitsPage';
+
+// Phonak Page
+import Phonak from './pages/Phonak';
 
 // Earplugs Page
 import { EarplugsPage } from './pages/Earplugs';
@@ -41,11 +45,9 @@ function App() {
   return (
     <HelmetProvider>
       <Router>
-
         <ScrollToTop />
 
         <Layout>
-
           <Routes>
 
             {/* =========================
@@ -65,6 +67,12 @@ function App() {
             <Route
               path="/hearing-aids"
               element={<HearingAidsPage />}
+            />
+
+            {/* PHONAK PAGE */}
+            <Route
+              path="/phonak"
+              element={<Phonak />}
             />
 
             {/* =========================
@@ -192,9 +200,7 @@ function App() {
             />
 
           </Routes>
-
         </Layout>
-
       </Router>
     </HelmetProvider>
   );

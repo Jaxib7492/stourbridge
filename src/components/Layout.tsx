@@ -13,6 +13,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
+  const [hearingAidsOpen, setHearingAidsOpen] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -66,9 +67,15 @@ export function Layout({ children }: { children: React.ReactNode }) {
     { label: 'Brierley Hill', path: '/hearing-aids-brierley-hill' },
   ];
 
+  // Pages shown under Hearing Aids
+  const hearingAidsDropdown = [
+    { label: 'Phonak', path: '/phonak' },
+  ];
+
   const handleNavClick = () => {
     setIsMobileMenuOpen(false);
     setServicesOpen(false);
+    setHearingAidsOpen(false);
   };
 
   return (
@@ -228,24 +235,63 @@ export function Layout({ children }: { children: React.ReactNode }) {
             {/* ================= DESKTOP MENU ================= */}
             <div className="hidden lg:flex items-center space-x-6">
 
-              {menuItems.map((item) => (
-                <Link
-                  key={item.label}
-                  to={item.path}
-                  onClick={handleNavClick}
-                  className={`font-medium text-sm transition relative ${
-                    location.pathname === item.path
-                      ? 'text-rose-600'
-                      : 'text-gray-700 hover:text-rose-600'
-                  }`}
-                >
-                  {item.label}
+              {menuItems.map((item) =>
+                item.label === 'Hearing Aids' ? (
+                  <div key={item.label} className="relative group">
+                    <Link
+                      to={item.path}
+                      onClick={handleNavClick}
+                      aria-haspopup="true"
+                      className={`font-medium text-sm transition relative inline-flex items-center gap-1 ${
+                        location.pathname === item.path || location.pathname.startsWith('/phonak')
+                          ? 'text-rose-600'
+                          : 'text-gray-700 hover:text-rose-600'
+                      }`}
+                    >
+                      {item.label}
+                      <ChevronDown className="w-4 h-4 transition-transform duration-200 group-hover:rotate-180 group-focus-within:rotate-180" />
+                      {(location.pathname === item.path || location.pathname.startsWith('/phonak')) && (
+                        <span className="absolute -bottom-2 left-0 w-full h-0.5 bg-rose-600 rounded-full"></span>
+                      )}
+                    </Link>
 
-                  {location.pathname === item.path && (
-                    <span className="absolute -bottom-2 left-0 w-full h-0.5 bg-rose-600 rounded-full"></span>
-                  )}
-                </Link>
-              ))}
+                    <div className="absolute left-0 top-full pt-2 w-52 opacity-0 invisible translate-y-1 group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 group-focus-within:opacity-100 group-focus-within:visible transition-all duration-200 z-[70]">
+                      <div className="bg-white rounded-xl shadow-xl border border-gray-100 py-2 overflow-hidden">
+                        {hearingAidsDropdown.map((page) => (
+                          <Link
+                            key={page.path}
+                            to={page.path}
+                            onClick={handleNavClick}
+                            className={`block px-5 py-3 text-sm transition ${
+                              location.pathname === page.path
+                                ? 'bg-rose-50 text-rose-600 font-semibold'
+                                : 'text-gray-700 hover:bg-rose-50 hover:text-rose-600'
+                            }`}
+                          >
+                            {page.label}
+                          </Link>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                ) : (
+                  <Link
+                    key={item.label}
+                    to={item.path}
+                    onClick={handleNavClick}
+                    className={`font-medium text-sm transition relative ${
+                      location.pathname === item.path
+                        ? 'text-rose-600'
+                        : 'text-gray-700 hover:text-rose-600'
+                    }`}
+                  >
+                    {item.label}
+                    {location.pathname === item.path && (
+                      <span className="absolute -bottom-2 left-0 w-full h-0.5 bg-rose-600 rounded-full"></span>
+                    )}
+                  </Link>
+                )
+              )}
 
               {/* BOOK NOW */}
               <Link
@@ -277,20 +323,65 @@ export function Layout({ children }: { children: React.ReactNode }) {
             <div className="lg:hidden mt-4 space-y-1 pb-4 border-t pt-3 bg-white rounded-2xl shadow-xl max-h-[calc(100vh-220px)] overflow-y-auto scrolling-touch">
 
               {/* MAIN MENU ITEMS */}
-              {menuItems.map((item) => (
-                <Link
-                  key={item.label}
-                  to={item.path}
-                  onClick={handleNavClick}
-                  className={`block px-4 py-3 rounded-lg transition ${
-                    location.pathname === item.path
-                      ? 'bg-rose-50 text-rose-600 font-semibold'
-                      : 'text-gray-700 hover:text-rose-600 hover:bg-rose-50'
-                  }`}
-                >
-                  {item.label}
-                </Link>
-              ))}
+              {menuItems.map((item) =>
+                item.label === 'Hearing Aids' ? (
+                  <div key={item.label}>
+                    <div className="flex items-center">
+                      <Link
+                        to={item.path}
+                        onClick={handleNavClick}
+                        className={`flex-1 px-4 py-3 rounded-lg transition ${
+                          location.pathname === item.path || location.pathname.startsWith('/phonak')
+                            ? 'bg-rose-50 text-rose-600 font-semibold'
+                            : 'text-gray-700 hover:text-rose-600 hover:bg-rose-50'
+                        }`}
+                      >
+                        Hearing Aids
+                      </Link>
+                      <button
+                        type="button"
+                        onClick={() => setHearingAidsOpen(!hearingAidsOpen)}
+                        aria-label="Toggle Hearing Aids submenu"
+                        aria-expanded={hearingAidsOpen}
+                        className="px-4 py-3 text-gray-700"
+                      >
+                        <ChevronDown className={`w-4 h-4 transition-transform ${hearingAidsOpen ? 'rotate-180' : ''}`} />
+                      </button>
+                    </div>
+                    {hearingAidsOpen && (
+                      <div className="ml-5 mb-2 border-l-2 border-rose-100 pl-3">
+                        {hearingAidsDropdown.map((page) => (
+                          <Link
+                            key={page.path}
+                            to={page.path}
+                            onClick={handleNavClick}
+                            className={`block py-2 text-sm transition ${
+                              location.pathname === page.path
+                                ? 'text-rose-600 font-semibold'
+                                : 'text-gray-600 hover:text-rose-600'
+                            }`}
+                          >
+                            {page.label}
+                          </Link>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                ) : (
+                  <Link
+                    key={item.label}
+                    to={item.path}
+                    onClick={handleNavClick}
+                    className={`block px-4 py-3 rounded-lg transition ${
+                      location.pathname === item.path
+                        ? 'bg-rose-50 text-rose-600 font-semibold'
+                        : 'text-gray-700 hover:text-rose-600 hover:bg-rose-50'
+                    }`}
+                  >
+                    {item.label}
+                  </Link>
+                )
+              )}
 
               {/* =================================================
                   SERVICE LOCATIONS
