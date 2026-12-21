@@ -1,4 +1,3 @@
-
 import React from 'react';
 import { Helmet } from 'react-helmet-async';
 
@@ -37,7 +36,7 @@ const styles = `
   margin:auto;
   padding:85px 28px;
   display:grid;
-  grid-template-columns:1fr 300px;
+  grid-template-columns:1fr 320px;
   gap:40px;
   align-items:center;
 }
@@ -93,22 +92,86 @@ const styles = `
   background:var(--gold);
   color:#111;
 }
+
+/* RESTORED £200 PROMOTIONAL OFFER */
 .phonak-page .offer {
-  background:linear-gradient(145deg,#301919,#171313);
-  border:1px solid rgba(200,166,106,.4);
-  padding:28px 20px;
+  position:relative;
+  overflow:hidden;
+  background:
+    radial-gradient(ellipse at 90% 5%,rgba(200,166,106,.17),transparent 50%),
+    linear-gradient(145deg,#351616,#171313);
+  border:1px solid rgba(200,166,106,.65);
+  padding:30px 22px;
   text-align:center;
-  border-radius:8px;
+  border-radius:9px;
+  box-shadow:0 15px 45px rgba(0,0,0,.35);
+}
+.phonak-page .offer:before {
+  content:'';
+  position:absolute;
+  top:0;
+  left:0;
+  width:100%;
+  height:3px;
+  background:linear-gradient(90deg,#851c1c,#c8a66a,#851c1c);
+}
+.phonak-page .offer-badge {
+  display:inline-block;
+  color:#171313;
+  background:var(--gold);
+  padding:6px 13px;
+  border-radius:3px;
+  font-size:10px;
+  font-weight:bold;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+}
+.phonak-page .offer-amount {
+  display:block;
+  color:var(--gold);
+  font-size:65px;
+  font-weight:900;
+  letter-spacing:-3px;
+  line-height:1.2;
+  margin:17px 0 3px;
+  text-shadow:0 4px 20px rgba(200,166,106,.15);
+}
+.phonak-page .offer-off {
+  display:block;
+  color:white;
+  font-size:25px;
+  font-weight:900;
+  letter-spacing:4px;
+  line-height:1.2;
+  margin-bottom:16px;
+}
+.phonak-page .offer-divider {
+  height:1px;
+  background:rgba(200,166,106,.35);
+  margin:17px 0;
 }
 .phonak-page .offer strong {
   display:block;
-  font-size:27px;
+  font-size:18px;
   margin:12px 0;
 }
 .phonak-page .offer p {
+  color:#c8c0bb;
   font-size:12px;
-  margin-bottom:17px;
+  margin-bottom:19px;
+  line-height:1.8;
 }
+.phonak-page .offer .btn {
+  width:100%;
+}
+.phonak-page .offer-small {
+  display:block;
+  color:#a99c91;
+  font-size:10px;
+  margin-top:13px;
+  line-height:1.6;
+}
+
 .phonak-page .layout {
   max-width:1250px;
   margin:55px auto 70px;
@@ -430,6 +493,7 @@ const styles = `
   .phonak-page .points {grid-template-columns:1fr}
   .phonak-page .side-list {grid-template-columns:1fr}
   .phonak-page .range-heading h2 {font-size:18px}
+  .phonak-page .offer-amount {font-size:58px}
 }
 `;
 
@@ -505,46 +569,16 @@ const ranges: Range[] = [
 ];
 
 const locations = [
-  {
-    name: 'Birmingham',
-    text: 'Looking for Phonak hearing aids in Birmingham? Explore rechargeable Audéo and custom Virto hearing aid options and contact our Stourbridge team to discuss professional hearing care.'
-  },
-  {
-    name: 'Brierley Hill',
-    text: 'If you are considering hearing aids in Brierley Hill, discover Phonak receiver-in-canal and custom in-ear models, with guidance on styles, fitting options and ongoing support.'
-  },
-  {
-    name: 'Bromsgrove',
-    text: 'Explore Phonak hearing aids near Bromsgrove, including rechargeable hearing aid options and discreet custom in-ear designs. Contact us to discuss your individual hearing requirements.'
-  },
-  {
-    name: 'Dudley',
-    text: 'Searching for Phonak hearing aids in Dudley? Our hearing care team can help you explore Audéo and Virto models, hearing aid styles and available fitting options.'
-  },
-  {
-    name: 'Halesowen',
-    text: 'Discover Phonak hearing aid options for people in Halesowen, from rechargeable receiver-in-canal styles to custom in-ear hearing solutions.'
-  },
-  {
-    name: 'Kidderminster',
-    text: 'If you are looking for hearing aids near Kidderminster, explore the Phonak collection and ask our team about suitable hearing aid technology, fitting and aftercare.'
-  },
-  {
-    name: 'Kingswinford',
-    text: 'Explore Phonak hearing aids for Kingswinford residents, including Audéo rechargeable models and Virto custom hearing aid styles.'
-  },
-  {
-    name: 'Oldbury',
-    text: 'Looking for Phonak hearing aids in Oldbury? Compare different hearing aid styles and contact Stourbridge Hearing Centre for information about available models and professional advice.'
-  },
-  {
-    name: 'Redditch',
-    text: 'Discover Phonak Audéo and Virto hearing aids near Redditch. Our team can discuss rechargeable and custom in-ear options based on your hearing needs.'
-  },
-  {
-    name: 'Wolverhampton',
-    text: 'Explore Phonak hearing aids near Wolverhampton, including different receiver-in-canal and custom in-ear options. Contact our Stourbridge clinic to discuss your requirements.'
-  }
+  { name: 'Birmingham', text: 'Looking for Phonak hearing aids in Birmingham? Explore rechargeable Audéo and custom Virto hearing aid options and contact our Stourbridge team to discuss professional hearing care.' },
+  { name: 'Brierley Hill', text: 'If you are considering hearing aids in Brierley Hill, discover Phonak receiver-in-canal and custom in-ear models, with guidance on styles, fitting options and ongoing support.' },
+  { name: 'Bromsgrove', text: 'Explore Phonak hearing aids near Bromsgrove, including rechargeable hearing aid options and discreet custom in-ear designs. Contact us to discuss your individual hearing requirements.' },
+  { name: 'Dudley', text: 'Searching for Phonak hearing aids in Dudley? Our hearing care team can help you explore Audéo and Virto models, hearing aid styles and available fitting options.' },
+  { name: 'Halesowen', text: 'Discover Phonak hearing aid options for people in Halesowen, from rechargeable receiver-in-canal styles to custom in-ear hearing solutions.' },
+  { name: 'Kidderminster', text: 'If you are looking for hearing aids near Kidderminster, explore the Phonak collection and ask our team about suitable hearing aid technology, fitting and aftercare.' },
+  { name: 'Kingswinford', text: 'Explore Phonak hearing aids for Kingswinford residents, including Audéo rechargeable models and Virto custom hearing aid styles.' },
+  { name: 'Oldbury', text: 'Looking for Phonak hearing aids in Oldbury? Compare different hearing aid styles and contact Stourbridge Hearing Centre for information about available models and professional advice.' },
+  { name: 'Redditch', text: 'Discover Phonak Audéo and Virto hearing aids near Redditch. Our team can discuss rechargeable and custom in-ear options based on your hearing needs.' },
+  { name: 'Wolverhampton', text: 'Explore Phonak hearing aids near Wolverhampton, including different receiver-in-canal and custom in-ear options. Contact our Stourbridge clinic to discuss your requirements.' }
 ];
 
 const faqs = [
@@ -623,10 +657,7 @@ const Phonak: React.FC = () => {
           content="Explore Phonak hearing aids near Birmingham, Dudley, Brierley Hill, Halesowen, Oldbury and across the West Midlands. Discover Audéo and Virto models at Stourbridge Hearing Centre."
         />
 
-        <meta
-          name="robots"
-          content="index, follow, max-image-preview:large"
-        />
+        <meta name="robots" content="index, follow, max-image-preview:large" />
 
         <link
           rel="canonical"
@@ -646,10 +677,7 @@ const Phonak: React.FC = () => {
           property="og:url"
           content="https://www.stourbridgehearing.co.uk/phonak"
         />
-        <meta
-          property="og:site_name"
-          content="Stourbridge Hearing Centre"
-        />
+        <meta property="og:site_name" content="Stourbridge Hearing Centre" />
 
         <meta name="twitter:card" content="summary_large_image" />
         <meta
@@ -681,13 +709,14 @@ const Phonak: React.FC = () => {
         {/* HERO */}
         <section className="hero">
           <div className="hero-inner">
+
             <div>
               <div className="eyebrow">
                 Discover the Phonak Collection
               </div>
 
               <h1>
-                Discover Premium <span>Phonak Hearing Aids</span>
+                Discover Premium <span>Phonak Hearing Aids </span>
                 Across the West Midlands
               </h1>
 
@@ -711,17 +740,35 @@ const Phonak: React.FC = () => {
               </div>
             </div>
 
+            {/* RESTORED £200 OFF OFFER */}
             <div className="offer">
-              <div className="eyebrow">Personalised Hearing Care</div>
-              <strong>Find Your Hearing Solution</strong>
+              <div className="offer-badge">
+                Special Hearing Aid Offer
+              </div>
+
+              <span className="offer-amount">£200</span>
+              <span className="offer-off">OFF</span>
+
+              <div className="offer-divider" />
+
+              <strong>Save on Your Hearing Aids</strong>
+
               <p>
-                Explore Phonak hearing aids and speak to our team
-                about models, fitting options and availability.
+                Explore our Phonak hearing aid collection and contact
+                Stourbridge Hearing Centre to enquire about this
+                £200 saving and applicable offer conditions.
               </p>
+
               <a href="/contact" className="btn primary">
-                Enquire Now
+                Claim Your Offer
               </a>
+
+              <span className="offer-small">
+                Ask our team about eligibility, qualifying models
+                and current promotional terms.
+              </span>
             </div>
+
           </div>
         </section>
 
